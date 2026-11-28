@@ -1,7 +1,8 @@
-# Problem Statement Alignment — Challenge 6 (Urban Air Quality Assistant)
+# Problem Statement Alignment
 
-PranaGrid directly addresses every core dimension of Challenge 6:
-1. **Context-Aware Decision Making:** Adapts guidance to city, micro-zone, household sensitivity, commute mode, and home filtration setup.
-2. **Practical Real-World Usability:** Translates AQI into time-slotted routines, Zero-Cost/DIY/Home IAQ actions, commute dose rankings, and bedroom CADR sizing.
-3. **Measurable Sustainable Action:** Live Direct Impact Simulator quantifies weekly/annual CO₂ saved and compounded PM2.5 exposure reduction.
-4. **Resilient Production Design:** Works seamlessly with Gemini 2.5 Flash or in deterministic Offline Fallback Mode with zero downtime.
+PranaGrid directly solves the Urban Air Quality Assistant challenge by converting raw winter AQI/PM2.5 data into personalized, localized, and measurable daily action:
+
+1. **Localized Context:** 6 Indian cities × 4 micro-zones × 4 household profiles × 5 commute modes × 4 home setups.
+2. **Actionable Guidance:** Time-slotted routines, budget-tiered IAQ hacks (Zero-Cost, Low-Cost DIY, Home Setup), and sustainable lifestyle swaps in English & Hindi.
+3. **Quantified Impact:** Live CO₂ & PM2.5 reduction simulator, 5-mode commute inhaled-dose comparison, and 4.8 ACH bedroom CADR sizing.
+4. **Resilience:** Seamless Gemini 2.5 Flash integration with deterministic Offline Fallback.

@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PranaGrid — Urban Air Quality & Micro-Climate Assistant</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="stylesheet" href="/css/tokens.css" />
+  <link rel="stylesheet" href="/css/base.css" />
+  <link rel="stylesheet" href="/css/layout.css" />
+  <link rel="stylesheet" href="/css/components.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+  <header class="site-header">
+    <div class="container header-bar">
+      <div>
+        <h1>PranaGrid</h1>
+        <p data-i18n="subtitle">Urban Air Quality & Micro-Climate Action Assistant</p>
+      </div>
+      <nav aria-label="Display settings" class="controls-bar">
+        <button id="lang-toggle" type="button">EN / हिन्दी</button>
+        <button id="theme-toggle" type="button">Theme: dark</button>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="container">
+    <div id="live-status" class="sr-only" aria-live="polite"></div>
+
+    <section class="card" aria-labelledby="sec-profile-h">
+      <h2 id="sec-profile-h" data-i18n="secProfile">1. Your City & Daily Profile</h2>
+      <form id="plan-form">
+        <div class="grid-3">
+          <div>
+            <label for="city">City</label>
+            <select id="city" name="city">
+              <option value="delhi">Delhi NCR</option>
+              <option value="kolkata">Kolkata</option>
+              <option value="mumbai">Mumbai</option>
+              <option value="bengaluru">Bengaluru</option>
+              <option value="lucknow">Lucknow</option>
+              <option value="patna">Patna</option>
+            </select>
+          </div>
+          <div>
+            <label for="micro-zone">Micro-Zone</label>
+            <select id="micro-zone" name="micro_zone">
+              <option value="residential">Residential</option>
+              <option value="arterial_road">Arterial Road</option>
+              <option value="industrial">Industrial</option>
+              <option value="green_belt">Green Belt</option>
+            </select>
+          </div>
+          <div>
+            <label for="household">Household Profile</label>
+            <select id="household" name="household">
+              <option value="general">General Adult</option>
+              <option value="children_seniors">Children / Seniors</option>
+              <option value="asthma_sensitive">Asthma / Sensitive</option>
+              <option value="outdoor_worker">Outdoor Worker</option>
+            </select>
+          </div>
+          <div>
+            <label for="commute">Primary Commute</label>
+            <select id="commute" name="commute">
+              <option value="metro_bus">Metro / AC Bus</option>
+              <option value="two_wheeler">Two-Wheeler</option>
+              <option value="car">Car</option>
+              <option value="walk_cycle">Walk / Cycle</option>
+              <option value="wfh">Work From Home</option>
+            </select>
+          </div>
+          <div>
+            <label for="home-setup">Home Setup</label>
+            <select id="home-setup" name="home_setup">
+              <option value="natural_vent">Natural Ventilation</option>
+              <option value="ac_no_purifier">AC (No Purifier)</option>
+              <option value="hepa_purifier">HEPA Purifier</option>
+              <option value="diy_filter">DIY MERV-13 Fan</option>
+            </select>
+          </div>
+          <div>
+            <label for="custom-note">Optional Note (max 240 chars)</label>
+            <input id="custom-note" name="custom_note" type="text" maxlength="240" placeholder="e.g., morning school run" />
+          </div>
+        </div>
+        <button class="primary" type="submit" data-i18n="btnGenerate">Generate Action Plan</button>
+      </form>
+    </section>
+
+    <section class="card" aria-labelledby="sec-curve-h">
+      <h2 id="sec-curve-h" data-i18n="secCurve">2. 24-Hour Thermal Inversion Smog Curve</h2>
+      <div class="grid-3">
+        <div class="kpi-box"><div class="kpi-label">Adjusted AQI</div><div id="kpi-aqi" class="kpi-value">--</div></div>
+        <div class="kpi-box"><div class="kpi-label">Baseline PM2.5</div><div id="kpi-pm25" class="kpi-value">--</div></div>
+        <div class="kpi-box"><div class="kpi-label">Safer Ventilation Window</div><div id="kpi-window" class="kpi-value">--</div></div>
+      </div>
+      <canvas id="smog-canvas" role="img" aria-label="24-hour winter PM2.5 thermal inversion curve"></canvas>
+    </section>
+
+    <section class="card" aria-labelledby="sec-plan-h">
+      <h2 id="sec-plan-h" data-i18n="secPlan">3. Personalized GenAI Smog Action Plan</h2>
+      <p id="plan-summary">Submit your profile above to generate a tailored smog action plan.</p>
+      <div class="grid-3">
+        <div><h3>Low-Emission Routines</h3><ul id="plan-routines"></ul></div>
+        <div><h3>Budget-Tiered IAQ Hacks</h3><ul id="plan-iaq"></ul></div>
+        <div><h3>Sustainable Swaps</h3><ul id="plan-swaps"></ul></div>
+      </div>
+    </section>
+
+    <div class="grid-2">
+      <section class="card" aria-labelledby="sec-impact-h">
+        <h2 id="sec-impact-h" data-i18n="secImpact">4. Live Direct Impact Simulator</h2>
+        <div class="swap-item"><input id="sw-transit" type="checkbox" name="swap" value="public_transit" checked /><label for="sw-transit">Public Transit / Metro (3x/wk)</label></div>
+        <div class="swap-item"><input id="sw-induction" type="checkbox" name="swap" value="induction_cooking" /><label for="sw-induction">Induction / Electric Cooking</label></div>
+        <div class="swap-item"><input id="sw-merv" type="checkbox" name="swap" value="diy_merv13_filter" checked /><label for="sw-merv">DIY MERV-13 / HEPA Filtration</label></div>
+        <div class="swap-item"><input id="sw-vent" type="checkbox" name="swap" value="off_peak_ventilation" /><label for="sw-vent">Midday Off-Peak Ventilation</label></div>
+        <div class="swap-item"><input id="sw-mop" type="checkbox" name="swap" value="wet_mopping" /><label for="sw-mop">Wet Mopping Instead of Dry Sweeping</label></div>
+        <div class="grid-3">
+          <div class="kpi-box"><div class="kpi-label">Weekly CO₂</div><div id="sim-co2-week" class="kpi-value">--</div></div>
+          <div class="kpi-box"><div class="kpi-label">Annual CO₂</div><div id="sim-co2-year" class="kpi-value">--</div></div>
+          <div class="kpi-box"><div class="kpi-label">PM2.5 Cut</div><div id="sim-pm25" class="kpi-value">--</div></div>
+        </div>
+      </section>
+
+      <section class="card" aria-labelledby="sec-exposure-h">
+        <h2 id="sec-exposure-h" data-i18n="secExposure">5. Commute Exposure & Room CADR Calculator</h2>
+        <label for="commute-km">One-Way Commute (km)</label>
+        <input id="commute-km" type="number" min="1" max="100" value="10" />
+        <label for="room-sqft">Bedroom Area (sq ft)</label>
+        <input id="room-sqft" type="number" min="40" max="2500" value="180" />
+        <button id="recalc-btn" type="button" data-i18n="btnRecalc">Recalculate</button>
+        <p><strong>Recommended Purifier CADR (4.8 ACH):</strong> <span id="cadr-output">--</span></p>
+        <table>
+          <thead><tr><th>Mode</th><th>Round Trip</th><th>Inhaled PM2.5</th></tr></thead>
+          <tbody id="commute-tbody"></tbody>
+        </table>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    PranaGrid v3.0 — Built with FastAPI & Google Gemini 2.5 Flash. Deterministic Offline Fallback enabled.
+  </footer>
+  <script type="module" src="/js/main.js"></script>
+</body>
+</html>

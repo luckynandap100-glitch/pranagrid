@@ -1,5 +1,17 @@
-# Code Quality & Maintainability — PranaGrid
+# Code Quality Architecture
 
-- **Modular Separation of Concerns:** Backend is split into `config`, `models`, `security`, `cache`, `domain/*`, and `services/*`. Frontend uses native ES6 modules (`i18n.js`, `api.js`, `chart.js`, `simulator.js`, `main.js`) and separated CSS layers (`tokens.css`, `layout.css`, `components.css`).
-- **Static Analysis & Formatting:** Enforced via `pyproject.toml` (Ruff) and `.editorconfig`, verified automatically on every push by `.github/workflows/ci.yml`.
-- **Type Safety:** Full Python 3.12 type annotations and Pydantic v2 runtime validation across all API boundaries.
+PranaGrid v3 enforces strict micro-modularity, static typing, and automated architectural conventions:
+
+1. **Micro-Modular Layered Design:**
+   - `src/config/`: Immutable runtime settings, city baselines, limits, and centralized security policy.
+   - `src/domain/`: Pure, framework-free Python domain engines (`aqi_bands`, `smog_curve`, `commute`, `cadr`, `impact`, `models`).
+   - `src/lib/`: Reusable infrastructure (`cache`, `clock`, `logger`, `prompt_guard/`, `number_firewall`).
+   - `src/middleware/`: Security headers, sliding-window rate limiter, and sanitized error handlers.
+   - `src/services/`: Gemini client wrapper, bilingual deterministic fallback, and action plan orchestrator.
+   - `src/routes/`: Thin FastAPI routers wired via `create_app()` factory in `src/app.py`.
+2. **Automated Convention Enforcement (`tests/test_conventions.py`):**
+   - Verifies every Python file in `src/` stays `<= 130` lines and every ES6 JS module stays `<= 100` lines.
+   - AST-checks `src/domain/` to guarantee zero imports from `fastapi`, `starlette`, or `google`.
+3. **Static Analysis & CI Gates:**
+   - `ruff` with complexity cap (`C901 <= 8`), bugbear (`B`), simplify (`SIM`), pyupgrade (`UP`), and bandit (`S`).
+   - `mypy --strict` across `src/`.

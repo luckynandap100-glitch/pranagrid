@@ -1,1 +1,1 @@
-"""Deterministic air-quality and exposure modeling modules."""
+"""Pure domain models and deterministic exposure calculations."""

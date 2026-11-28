@@ -1,7 +1,8 @@
-# Testing Strategy — PranaGrid
+# Testing Strategy
 
-Run the complete test suite with `pytest -v`:
-- `tests/test_exposure_engine.py`: Verifies AQI breakpoints, 24-hour curve scaling, compounded PM2.5 math bounds, commute sorting, and CADR sizing.
-- `tests/test_ai_advisor.py`: Verifies bilingual EN/HI offline fallback schema integrity and TTL cache hit/miss behavior.
-- `tests/test_api.py`: Verifies all FastAPI endpoints, HTTP security headers, and prompt-injection/XSS rejection.
-- `tests/test_accessibility_html.py`: Automated verification of HTML5 landmarks, skip link, ARIA live regions, and table headers.
+PranaGrid v3 includes a fast, deterministic, multi-layered test suite (`pytest --cov=src --cov-fail-under=85 -v`):
+
+- **Architectural Conventions (`test_conventions.py`):** File size caps and domain layer isolation.
+- **Accessibility Audits (`test_a11y_contrast.py`, `test_a11y_html.py`):** Mathematical WCAG contrast verification, landmarks, labels, and reduced-motion CSS.
+- **Security & Guardrails (`test_prompt_guard.py`, `test_number_firewall.py`, `test_rate_limit.py`):** Injection rules, XML fencing, hallucination firewall, and rate-limit recovery using injectable `FakeClock`.
+- **Domain & Integration (`test_domain.py`, `test_cache.py`, `test_ai_advisor.py`, `test_api.py`):** End-to-end FastAPI `TestClient` verification of all endpoints and security headers.

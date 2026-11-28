@@ -1,1 +1,1 @@
-"""External AI orchestration and fallback services."""
+"""Application service layer."""

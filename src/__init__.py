@@ -1,1 +1,1 @@
-"""PranaGrid Urban Air Quality Assistant package."""
+"""PranaGrid application package."""
