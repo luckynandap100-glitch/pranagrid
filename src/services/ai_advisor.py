@@ -11,12 +11,14 @@ from src.config.settings import Settings
 from src.domain.models import ActionPlanRequest
 from src.domain.smog_curve import compute_adjusted_metrics
 from src.lib.cache import BoundedTTLCache
+from src.lib.logger import get_logger, log_event
 from src.lib.number_firewall import has_implausible_numbers
 from src.lib.prompt_guard import fence_user_text, scan_and_sanitize
 from src.services.fallback_advisor import build_offline_plan
 from src.services.gemini_client import call_gemini_json
 
 _REQUIRED_KEYS = ("risk_summary", "routines", "iaq_hacks", "lifestyle_swaps")
+_LOGGER = get_logger("pranagrid.advisor")
 
 
 class ActionPlanService:
@@ -50,12 +52,15 @@ class ActionPlanService:
                 prompt,
             )
             if not all(k in data for k in _REQUIRED_KEYS):
+                log_event(_LOGGER, "gemini_invalid_schema", city=req.city)
                 return None
             if has_implausible_numbers(str(data.get("risk_summary", ""))):
+                log_event(_LOGGER, "gemini_number_firewall_blocked", city=req.city)
                 return None
             data["source"] = f"gemini:{self._settings.gemini_model}"
             return data
-        except Exception:
+        except Exception as exc:
+            log_event(_LOGGER, "gemini_fallback", error=type(exc).__name__)
             return None
 
     def _build_prompt(self, req: ActionPlanRequest, safe_note: str) -> str:

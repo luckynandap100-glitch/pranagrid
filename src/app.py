@@ -11,6 +11,7 @@ from fastapi.staticfiles import StaticFiles
 
 from src.config.settings import Settings, load_settings
 from src.lib.cache import BoundedTTLCache
+from src.middleware.body_limit import BodySizeLimitMiddleware
 from src.middleware.error_handler import register_error_handlers
 from src.middleware.rate_limit import SlidingWindowRateLimiter
 from src.middleware.security_headers import SecurityHeadersMiddleware
@@ -29,6 +30,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     cfg = settings or load_settings()
 
     app = FastAPI(title="PranaGrid", version="3.0.0")
+    app.add_middleware(BodySizeLimitMiddleware)
     app.add_middleware(SecurityHeadersMiddleware)
     register_error_handlers(app)
 
